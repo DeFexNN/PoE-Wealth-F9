@@ -7,6 +7,8 @@ pub use poe_core::league;
 pub use poe_storage::db;
 
 pub mod client_log;
+mod currency_exchange;
+pub mod exchange_routes;
 pub mod goals;
 pub mod http_util;
 pub mod json_ext;

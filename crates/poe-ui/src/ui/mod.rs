@@ -3,10 +3,13 @@
 mod character_ui;
 mod charts;
 mod chrome;
+mod exchange;
 mod goals;
 mod kpi;
 mod overview;
 mod poe2_ui;
+#[cfg(windows)]
+mod four_tabs;
 mod scroll;
 mod settings;
 mod snapshots;
@@ -63,6 +66,7 @@ enum NavTab {
     Goals,
     Character,
     Settings,
+    Exchange,
 }
 
 impl NavTab {
@@ -74,6 +78,7 @@ impl NavTab {
             Self::Snapshots => "snapshots",
             Self::Character => "character",
             Self::Settings => "settings",
+            Self::Exchange => "exchange",
         }
     }
 
@@ -85,6 +90,10 @@ impl NavTab {
             Self::Snapshots => t(lang, "nav.snapshots"),
             Self::Character => t(lang, "nav.character"),
             Self::Settings => t(lang, "nav.settings"),
+            Self::Exchange => match lang {
+                AppLanguage::Ukrainian => "Арбітраж",
+                _ => "Arbitrage",
+            },
         }
     }
 
@@ -96,6 +105,7 @@ impl NavTab {
             "snapshots" => Some(Self::Snapshots),
             "character" => Some(Self::Character),
             "settings" => Some(Self::Settings),
+            "exchange" => Some(Self::Exchange),
             _ => None,
         }
     }
@@ -201,6 +211,7 @@ pub struct PoeWealthApp {
     visibility: UiVisibilityConfig,
     game_mode: GameMode,
     poe2_ui: poe2_ui::Poe2UiState,
+    exchange: exchange::ExchangeUi,
     active_tab: NavTab,
     chart_unit: CurrencyUnit,
     table_unit: CurrencyUnit,
@@ -372,6 +383,10 @@ impl PoeWealthApp {
         } else {
             NavTab::Settings
         };
+        #[cfg(windows)]
+        if initial_game_mode == GameMode::Poe2 {
+            initial_tab = NavTab::Inventory;
+        }
         if visibility
             .for_mode(initial_game_mode)
             .tab(initial_tab)
@@ -397,6 +412,7 @@ impl PoeWealthApp {
             visibility,
             game_mode: initial_game_mode,
             poe2_ui: poe2_ui::Poe2UiState::default(),
+            exchange: Default::default(),
             active_tab: initial_tab,
             chart_unit: CurrencyUnit::Divine,
             table_unit: CurrencyUnit::Divine,
@@ -633,6 +649,8 @@ impl eframe::App for PoeWealthApp {
         self.icons.poll(ctx);
 
         let mut state = self.handle.state.lock().clone();
+        #[cfg(windows)]
+        self.sync_four_tabs(&state);
         state.quota = self.handle.limiter.snapshot();
         let ts = self.handle.trade_search_limiter.snapshot();
         let tf = self.handle.trade_fetch_limiter.snapshot();
@@ -734,7 +752,7 @@ impl eframe::App for PoeWealthApp {
             }))
             .show(ctx, |ui| match self.game_mode {
                 GameMode::Poe1 => match self.active_tab {
-                    NavTab::Overview => self.render_overview(ui, &state),
+                    NavTab::Overview | NavTab::Exchange => self.render_overview(ui, &state),
                     NavTab::Snapshots => self.render_snapshots(ui, &state),
                     NavTab::Inventory => self.render_inventory(ui, &state),
                     NavTab::Goals => self.render_goals(ui, &state),
@@ -751,6 +769,7 @@ impl eframe::App for PoeWealthApp {
                     }
                     NavTab::Character => self.render_poe2_overview(ui, &state),
                     NavTab::Settings => self.render_poe2_settings(ui, &state),
+                    NavTab::Exchange => self.exchange.show(ui, &state.config.poe2_league),
                 },
             });
 

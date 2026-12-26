@@ -16,6 +16,7 @@ poe-storage.workspace = true
 anyhow.workspace = true
 chrono.workspace = true
 flate2.workspace = true
+base64 = "0.22.1"
 image.workspace = true
 notify.workspace = true
 parking_lot.workspace = true
@@ -30,6 +31,7 @@ libc.workspace = true
 
 [target.'cfg(windows)'.dependencies]
 windows-sys.workspace = true
+windows = { version = "0.58.0", features = ["Foundation_Collections","Globalization","Graphics_Imaging","Media_Ocr","Storage_Streams","Win32_System_WinRT"] }
 
 [target.'cfg(all(windows, target_env = "msvc"))'.dependencies]
 tao.workspace = true

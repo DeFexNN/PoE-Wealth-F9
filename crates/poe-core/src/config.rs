@@ -331,13 +331,14 @@ pub fn unique_rolls_cache_path() -> PathBuf {
     app_data_dir().join("unique-rolls-cache.json")
 }
 
-pub const CANONICAL_TAB_KEYS: [&str; 6] = [
+pub const CANONICAL_TAB_KEYS: [&str; 7] = [
     "overview",
     "stash",
     "goals",
     "snapshots",
     "character",
     "settings",
+    "exchange",
 ];
 
 pub fn default_tab_order() -> Vec<String> {
@@ -907,6 +908,7 @@ mod tests {
                 "character".to_string(),
                 "snapshots".to_string(),
                 "settings".to_string(),
+                "exchange".to_string(),
             ],
             game_mode: GameMode::Poe2,
         };
@@ -934,7 +936,8 @@ mod tests {
                 "overview",
                 "snapshots",
                 "character",
-                "settings"
+                "settings",
+                "exchange"
             ]
         );
     }

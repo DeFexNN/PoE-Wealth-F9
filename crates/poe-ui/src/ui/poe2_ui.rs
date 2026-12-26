@@ -30,7 +30,7 @@ pub(super) const POE2_STASH_CATEGORIES: &[&str] = &[
     "Gem",
 ];
 
-fn poe2_category_matches_filter(item_cat: &str, filter: &str) -> bool {
+pub(super) fn poe2_category_matches_filter(item_cat: &str, filter: &str) -> bool {
     if filter == "All" {
         return true;
     }
@@ -116,6 +116,8 @@ struct Poe2StashFilterStamp {
 
 #[derive(Clone)]
 pub(super) struct Poe2UiState {
+    #[cfg(windows)]
+    pub(super) batch: Option<super::four_tabs::Controller>,
     pub chart_unit: Poe2CurrencyUnit,
     pub table_unit: Poe2CurrencyUnit,
     pub stash_search: String,
@@ -168,6 +170,8 @@ pub(super) struct Poe2UiState {
 impl Default for Poe2UiState {
     fn default() -> Self {
         Self {
+            #[cfg(windows)]
+            batch: None,
             chart_unit: Poe2CurrencyUnit::Divine,
             table_unit: Poe2CurrencyUnit::Divine,
             stash_search: String::new(),
@@ -1480,6 +1484,12 @@ impl PoeWealthApp {
 
         // Consent granted: sync any newly completed screenshot parse into editable review state
         self.sync_poe2_pending_parse_to_draft(ui.ctx(), state);
+        #[cfg(windows)]
+        let avail_h = {
+            let top = ui.cursor().top();
+            self.four_tabs_bar(ui, state);
+            avail_h - (ui.cursor().top()-top)
+        };
 
         // Auto-select newly created virtual tabs once so the user can immediately scan into them
         if let Some((seq, ref created_id)) = state.poe2_last_created_tab {
@@ -3178,6 +3188,14 @@ impl PoeWealthApp {
                             });
                             ui.add_space(8.0);
 
+                            #[cfg(windows)]
+                            if self.poe2_ui.filter_to_selected_tab
+                                && state.screenshot_consent.as_ref().is_some_and(|c|c.screen_capture_allowed)
+                            {
+                                if let (Some(ctrl), Some(tab)) = (&mut self.poe2_ui.batch, &active_target) {
+                                    if ctrl.show_grid(ui, tab, filtered_count == 0,state,&self.poe2_ui.stash_search,&self.poe2_ui.stash_category) { return; }
+                                }
+                            }
                             // Shared fixed column widths so header and every row align pixel-for-pixel
                             let col_gap = 10.0_f32;
                             let cat_w = 84.0_f32;
@@ -5474,6 +5492,7 @@ mod tests {
                             NavTab::Snapshots => app.render_poe2_snapshots(ui, &state),
                             NavTab::Character => app.render_poe2_character(ui, state.config.language),
                             NavTab::Settings => app.render_poe2_settings(ui, &state),
+                            NavTab::Exchange => app.exchange.show(ui, &state.config.poe2_league),
                         },
                     });
                 },

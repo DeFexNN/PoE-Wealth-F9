@@ -34,6 +34,7 @@ pub(super) struct ModeUiVisibility {
     pub tab_snapshots: UiVisibility,
     pub tab_character: UiVisibility,
     pub tab_settings: UiVisibility,
+    pub tab_exchange: UiVisibility,
 
     // Top command bar objects
     pub header_character_picker: UiVisibility,
@@ -70,6 +71,7 @@ impl ModeUiVisibility {
             tab_snapshots: UiVisibility::VISIBLE,
             tab_character: UiVisibility::VISIBLE,
             tab_settings: UiVisibility::VISIBLE,
+            tab_exchange: UiVisibility::VISIBLE,
             header_character_picker: UiVisibility::VISIBLE,
             header_sync_stash_btn: UiVisibility::VISIBLE,
             header_sync_char_btn: UiVisibility::VISIBLE,
@@ -92,6 +94,13 @@ impl ModeUiVisibility {
         }
     }
 
+    const fn poe1() -> Self {
+        Self {
+            tab_exchange: UiVisibility::from_enabled(false),
+            ..Self::all_visible()
+        }
+    }
+
     pub const fn poe2_from_build_config() -> Self {
         let auth = cfg!(feature = "poe2-account-auth");
         let char_tab = cfg!(feature = "poe2-character-tab");
@@ -103,6 +112,7 @@ impl ModeUiVisibility {
             tab_snapshots: UiVisibility::VISIBLE,
             tab_character: UiVisibility::from_enabled(char_tab),
             tab_settings: UiVisibility::VISIBLE,
+            tab_exchange: UiVisibility::VISIBLE,
             header_character_picker: UiVisibility::from_enabled(auth || char_tab),
             header_sync_stash_btn: UiVisibility::from_enabled(header_sync),
             header_sync_char_btn: UiVisibility::from_enabled(header_sync),
@@ -134,6 +144,7 @@ impl ModeUiVisibility {
             NavTab::Snapshots => self.tab_snapshots,
             NavTab::Character => self.tab_character,
             NavTab::Settings => self.tab_settings,
+            NavTab::Exchange => self.tab_exchange,
         }
     }
 }
@@ -148,7 +159,7 @@ pub(super) struct UiVisibilityConfig {
 impl UiVisibilityConfig {
     pub const fn from_build_config() -> Self {
         Self {
-            poe1: ModeUiVisibility::all_visible(),
+            poe1: ModeUiVisibility::poe1(),
             poe2: ModeUiVisibility::poe2_from_build_config(),
         }
     }
@@ -156,7 +167,7 @@ impl UiVisibilityConfig {
     #[cfg(test)]
     pub const fn all_visible() -> Self {
         Self {
-            poe1: ModeUiVisibility::all_visible(),
+            poe1: ModeUiVisibility::poe1(),
             poe2: ModeUiVisibility::all_visible(),
         }
     }

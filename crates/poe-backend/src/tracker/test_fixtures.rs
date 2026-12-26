@@ -492,6 +492,8 @@ impl TrackerHandle {
             poe2_status_banner: "PoE 2 ready. Open Settings to link your Path of Exile account.".to_string(),
             screenshot_consent: None,
             poe2_tabs: Arc::new(Vec::new()),
+            #[cfg(windows)]
+            f9_report:None,
             poe2_raw_items: Arc::new(Vec::new()),
             poe2_priced_items: Arc::new(Vec::new()),
             poe2_total_exalted: 0.0,

@@ -234,6 +234,10 @@ pub enum TrackerCommand {
     SetPoe2ScreenCaptureConsent(bool),
     /// Deletes `screenshot-consent.json` and disables offline screenshot import immediately.
     RevokeScreenshotConsent,
+    #[cfg(windows)]
+    FourQuotes(Arc<crate::poe2_screenshot::four_tabs::details::Report>,Option<i64>,bool),
+    #[cfg(windows)]
+    ApplyFourTabs(Box<crate::poe2_screenshot::four_tabs::Batch>,std::sync::mpsc::Sender<anyhow::Result<String>>),
     /// Creates a new user-managed virtual PoE 2 stash tab in SQLite.
     CreatePoe2Tab {
         name: String,

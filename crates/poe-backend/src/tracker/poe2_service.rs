@@ -109,6 +109,66 @@ pub(super) fn pick_default_poe2_character(
 impl TrackerRuntime {
     pub(super) async fn handle_poe2_command(&mut self, cmd: TrackerCommand) {
         match cmd {
+        #[cfg(windows)]
+        TrackerCommand::FourQuotes(r,snap,saved) => {
+            let mut g=self.handle.state.lock();
+            if g.config.poe2_league==r.league && g.f9_report.as_ref().is_some_and(|a|a.stamp==r.stamp){
+                g.f9_report=Some(r.clone());
+                g.recompute_poe2_valuation();
+                if let Some(id)=snap{
+                    let entries=build_poe2_snapshot_entries(&g);
+                    if self.db.update_f9_snapshot(&r.league,id,g.poe2_total_exalted,&entries).is_ok(){
+                        reload_poe2_snapshots_only_from_db(&mut g,&self.db)
+                    }else{g.poe2_status_banner="Не вдалося оновити інтервал".into();}
+                }
+                if !saved {g.poe2_status_banner="Не вдалося записати ціни у файл серії".into();}
+            }
+            drop(g);
+            self.handle.request_repaint();
+        }
+        #[cfg(windows)]
+        TrackerCommand::ApplyFourTabs(batch,reply) => {
+            let outcome=(|| -> anyhow::Result<String> {
+                let mut g=self.handle.state.lock();
+                anyhow::ensure!(g.screenshot_consent.as_ref().is_some_and(|c|c.screen_capture_allowed),"Зйомку вимкнено");
+                let lg=g.config.poe2_league.clone();
+                anyhow::ensure!(!lg.is_empty() && batch.league==lg,"Ліга скану не відповідає вибраній лізі");
+                let fresh=self.db.apply_f9_batch(&lg,&batch.stamp,&crate::poe2_screenshot::four_tabs::NAMES,&batch.grids)?;
+                g.f9_report=batch.report.clone().map(Arc::new);
+                reload_poe2_items_only_from_db(&mut g,&self.db);
+                let mut snapshot_id=None;
+                if fresh {
+                    let entries=build_poe2_snapshot_entries(&g);
+                    snapshot_id=Some(self.db.insert_poe2_snapshot(&lg,g.poe2_total_exalted,g.poe2_divine_exalted(),"screenshot",&entries)
+                        .map_err(|e|anyhow::anyhow!("Вкладки оновлено, інтервал не збережено ({e})"))?);
+                    reload_poe2_snapshots_only_from_db(&mut g,&self.db);
+                    g.poe2_pending_parse=None;
+                    g.poe2_parse_error=None;
+                } else if batch.report.is_some() {
+                    // Resume only the last screenshot of the same inventory, never a later,
+                    // unrelated snapshot. The UPDATE also guards the latest id in SQLite.
+                    let entries=build_poe2_snapshot_entries(&g);
+                    if let Some(last)=g.poe2_snapshots.iter().max_by_key(|s|s.id).filter(|s|s.trigger_kind=="screenshot" && s.league==lg) {
+                        let inventory=|rows:&[Poe2SnapshotItemEntry]| {
+                            let mut pairs=rows.iter().map(|e|(e.name.clone(),e.quantity)).collect::<Vec<_>>();
+                            pairs.sort_unstable();
+                            pairs
+                        };
+                        if inventory(&entries)==inventory(&last.items){snapshot_id=Some(last.id);}
+                    }
+                }
+                let label=format!("Збережено  ·  {}",batch.label());
+                g.poe2_status_banner=label.clone();
+                if let Some(r)=batch.report {
+                    if fresh || r.rows.iter().any(|row|matches!(row.source.as_str(),"У черзі Trade"|"Пауза Trade"|"Trade недоступний")){
+                        crate::poe2_screenshot::four_tabs::market::start(self.handle.clone(),self.http_pool.clone(),g.poe2_prices.clone(),r,snapshot_id);
+                    }
+                }
+                Ok(label)
+            })();
+            let _=reply.send(outcome);
+            self.handle.request_repaint();
+        }
         TrackerCommand::FetchPoe2Leagues => {
             let tx = self.handle.cmd_tx.clone();
             let http_c = self.http_pool.clone();

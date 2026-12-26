@@ -8,6 +8,7 @@ pub(super) fn make_test_app() -> PoeWealthApp {
         visibility: UiVisibilityConfig::from_build_config(),
         game_mode: GameMode::Poe1,
         poe2_ui: poe2_ui::Poe2UiState::default(),
+        exchange: Default::default(),
         active_tab: NavTab::Settings,
         chart_unit: CurrencyUnit::Divine,
         table_unit: CurrencyUnit::Divine,
@@ -175,7 +176,9 @@ fn layout_reflows_cleanly_across_maximize_unmaximize_and_min_size() {
                         .show(ctx, |ui| {
                             central_max = ui.max_rect();
                             match app.active_tab {
-                                NavTab::Overview => app.render_overview(ui, &state),
+                                NavTab::Overview | NavTab::Exchange => {
+                                    app.render_overview(ui, &state)
+                                }
                                 NavTab::Snapshots => app.render_snapshots(ui, &state),
                                 NavTab::Inventory => app.render_inventory(ui, &state),
                                 NavTab::Goals => app.render_goals(ui, &state),
@@ -2441,6 +2444,71 @@ fn custom_frameless_header_renders_logo_controls_and_resizes_cleanly() {
         "Dragging pre-last tab right onto last slot must place it at index 5; got {:?}",
         app.tab_order
     );
+}
+
+#[test]
+fn exchange_tab_is_poe2_only_and_preserves_existing_tab_order() {
+    let mut app = make_test_app();
+    let mut keys = crate::config::default_tab_order();
+    keys.retain(|key| key != "exchange");
+    keys.swap(0, 1);
+    app.tab_order = NavTab::order_from_keys(&keys);
+    assert_eq!(app.tab_order.last(), Some(&NavTab::Exchange));
+    assert_eq!(NavTab::Exchange.key(), "exchange");
+    assert_eq!(NavTab::Exchange.label(AppLanguage::Ukrainian), "Арбітраж");
+    assert_eq!(NavTab::Exchange.label(AppLanguage::English), "Arbitrage");
+    assert_eq!(NavTab::Exchange.label(AppLanguage::Russian), "Arbitrage");
+    assert!(app.is_tab_hidden(NavTab::Exchange));
+    app.switch_tab(NavTab::Exchange);
+    assert_eq!(app.active_tab, NavTab::Settings);
+    app.set_game_mode(GameMode::Poe2);
+    assert!(!app.is_tab_hidden(NavTab::Exchange));
+    app.switch_tab(NavTab::Exchange);
+    assert_eq!(app.active_tab, NavTab::Exchange);
+    app.set_game_mode(GameMode::Poe1);
+    assert_eq!(app.active_tab, NavTab::Inventory);
+}
+
+#[test]
+fn exchange_and_game_switch_fit_at_minimum_window_width() {
+    let size = Vec2::new(
+        crate::config::MIN_WINDOW_WIDTH,
+        crate::config::MIN_WINDOW_HEIGHT,
+    );
+    for &lang in AppLanguage::ALL {
+        let ctx = egui::Context::default();
+        install_crisp_fonts(&ctx);
+        apply_obsidian_theme(&ctx);
+        let mut app = make_test_app();
+        app.visibility = UiVisibilityConfig::all_visible();
+        app.set_game_mode(GameMode::Poe2);
+        app.switch_tab(NavTab::Exchange);
+        let mut state = app.handle.state.lock().clone();
+        state.config.language = lang;
+        let out = ctx.run(
+            egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, size)),
+                ..Default::default()
+            },
+            |ctx| app.render_top_panels(ctx, &state),
+        );
+        let bounds = |label: &str| {
+            out.shapes
+                .iter()
+                .find_map(|cs| match &cs.shape {
+                    egui::Shape::Text(t) if t.galley.text() == label => {
+                        Some(cs.shape.visual_bounding_rect())
+                    }
+                    _ => None,
+                })
+                .unwrap_or_else(|| panic!("Missing {label} in {lang:?}"))
+        };
+        let tab = bounds(NavTab::Exchange.label(lang));
+        let first = bounds(GameMode::Poe1.short_label());
+        let second = bounds(GameMode::Poe2.short_label());
+        assert!(tab.right() < first.left() && first.right() < second.left());
+        assert!(second.right() <= size.x);
+    }
 }
 
 #[test]
@@ -6026,7 +6094,7 @@ fn localization_renders_all_tabs_and_modals_in_en_uk_ru_and_switches_live() {
                 app.render_top_panels(ctx, &state);
                 egui::CentralPanel::default().show(ctx, |ui| match app.game_mode {
                     GameMode::Poe1 => match app.active_tab {
-                        NavTab::Overview => app.render_overview(ui, &state),
+                        NavTab::Overview | NavTab::Exchange => app.render_overview(ui, &state),
                         NavTab::Goals => app.render_goals(ui, &state),
                         NavTab::Inventory => app.render_inventory(ui, &state),
                         NavTab::Snapshots => app.render_snapshots(ui, &state),
@@ -6040,6 +6108,7 @@ fn localization_renders_all_tabs_and_modals_in_en_uk_ru_and_switches_live() {
                         NavTab::Snapshots => app.render_poe2_snapshots(ui, &state),
                         NavTab::Character => app.render_poe2_character(ui, state.config.language),
                         NavTab::Settings => app.render_poe2_settings(ui, &state),
+                        NavTab::Exchange => app.exchange.show(ui, &state.config.poe2_league),
                     },
                 });
                 if app.privacy_open {

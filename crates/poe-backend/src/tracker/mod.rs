@@ -419,6 +419,8 @@ pub fn spawn_tracker() -> Result<TrackerHandle> {
         poe2_status_banner: init_poe2_banner,
         screenshot_consent: init_screenshot_consent,
         poe2_tabs: Arc::new(init_poe2_tabs),
+        #[cfg(windows)]
+        f9_report:None,
         poe2_raw_items: Arc::new(init_poe2_items),
         poe2_priced_items: Arc::new(Vec::new()),
         poe2_total_exalted: 0.0,
@@ -801,6 +803,8 @@ impl TrackerRuntime {
             | TrackerCommand::OAuthLoginCompleted(..) => {
                 self.handle_auth_command(cmd).await;
             }
+            #[cfg(windows)]
+            TrackerCommand::ApplyFourTabs(..) | TrackerCommand::FourQuotes(..) => self.handle_poe2_command(cmd).await,
             TrackerCommand::FetchPoe2Leagues
             | TrackerCommand::Poe2PublicLeaguesLoaded(..)
             | TrackerCommand::FetchPoe2Characters

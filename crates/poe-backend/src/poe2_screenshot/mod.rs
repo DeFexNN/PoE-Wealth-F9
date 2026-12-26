@@ -2,6 +2,8 @@ mod ocr;
 mod platform_io;
 mod slots;
 mod templates;
+#[cfg(windows)]
+pub mod four_tabs;
 
 use anyhow::{Context, Result};
 #[cfg(test)]

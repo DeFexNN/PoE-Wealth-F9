@@ -1,5 +1,7 @@
 # PoE Wealth
 
+This repository includes the Windows F9 stash scanner. See [F9 and the Linux port](docs/F9-LINUX.md) for entry points and build instructions.
+
 **Version 1.3.10 — Developed by Dwea — Contact: [dwea@poewealth.cc](mailto:dwea@poewealth.cc)**  
 **Website:** [poewealth.cc](https://poewealth.cc) · [Path of Exile 2](https://poewealth.cc/poe2) · [Changelog](https://poewealth.cc/changelog) · [Privacy Policy](https://poewealth.cc/privacy) · [Code Signing](https://poewealth.cc/code-signing)
 

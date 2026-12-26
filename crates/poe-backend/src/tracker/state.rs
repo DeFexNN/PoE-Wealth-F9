@@ -451,6 +451,8 @@ pub struct TrackerState {
     /// User-created virtual PoE 2 stash tabs for the active PoE 2 league.
     pub poe2_tabs: Arc<Vec<Poe2VirtualTab>>,
     /// Raw persisted items across all virtual PoE 2 stash tabs for the active PoE 2 league.
+    #[cfg(windows)]
+    pub f9_report:Option<Arc<crate::poe2_screenshot::four_tabs::details::Report>>,
     pub poe2_raw_items: Arc<Vec<Poe2VirtualItem>>,
     /// Live priced PoE 2 items across all included virtual tabs, sorted descending by total value.
     pub poe2_priced_items: Arc<Vec<Poe2PricedRow>>,
@@ -561,6 +563,8 @@ impl TrackerState {
         let mut total_ex = 0.0_f64;
         let mut by_cat: HashMap<String, f64> = HashMap::new();
 
+        #[cfg(windows)]
+        let rates=self.f9_report.as_ref().filter(|r|r.league==self.config.poe2_league).map(|r|r.rates()).unwrap_or_default();
         for it in self.poe2_raw_items.iter() {
             let Some(&(tab_name, included)) = tab_map.get(it.tab_id.as_str()) else {
                 continue;
@@ -577,6 +581,8 @@ impl TrackerState {
             } else {
                 price_entry.map(|e| e.exalted_value).unwrap_or(0.0)
             };
+            #[cfg(windows)]
+            let unit_ex=if unit_ex>0.{unit_ex}else{rates.get(&(tab_name.to_ascii_lowercase(),it.name.clone())).copied().unwrap_or_default()};
             let row_total = unit_ex * it.quantity as f64;
             let category = price_entry
                 .map(|e| e.category.trim())

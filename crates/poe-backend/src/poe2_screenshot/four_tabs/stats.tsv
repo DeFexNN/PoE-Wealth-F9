@@ -1,0 +1,1114 @@
+# additional rare monsters are spawned from abysses in map	243380454
+# charm slot (global)	554899692
+# dexterity requirement	1133453872
+# extra pack of monsters around vaal beacons in map	3294218801
+# intelligence requirement	2153364323
+# mana gained when you block	2122183138
+# physical damage taken from attack hits	3441651621
+# physical damage taken from hits	321765853
+# physical damage taken from projectile attacks	3612407781
+# physical damage taken on minion death	4176970656
+# strength requirement	2833226514
+# to all attributes	1379411836
+# to all attributes per level	2333085568
+# to all attributes per socket filled	3474271079
+# to armour	809229260
+# to armour (local)	3484657501
+# to armour and evasion rating	763210054
+# to armour per undead minion	2831903641
+# to deflection rating per 50 missing energy shield	1207006772
+# to dexterity	3261801346
+# to dexterity and intelligence	2300185227
+# to evasion rating	2144192055
+# to evasion rating (local)	53045048
+# to evasion rating while on low life	3470876581
+# to intelligence	328541901
+# to level of all attack skills	3035140377
+# to level of all chaos skills	67169579
+# to level of all chaos spell skills	4226189338
+# to level of all cold skills	1078455967
+# to level of all cold spell skills	2254480358
+# to level of all corrupted spell skill gems	2061237517
+# to level of all curse skills	805298720
+# to level of all elemental skills	2901213448
+# to level of all fire skills	599749213
+# to level of all fire spell skills	591105508
+# to level of all lightning skills	1147690586
+# to level of all lightning spell skills	1545858329
+# to level of all mark skills	1992191903
+# to level of all melee skills	9187492
+# to level of all minion skills	2162097452
+# to level of all physical spell skills	1600707273
+# to level of all projectile skills	1202301673
+# to level of all skills	4283407333
+# to level of all skills with a dexterity requirement	146924886
+# to level of all skills with a strength requirement	2339012908
+# to level of all skills with an intelligence requirement	493812998
+# to level of all spell skills	124131830
+# to level of all trap skills	239953100
+# to level of all warcry skill gems	2148999925
+# to level of all wind skill gems	653358410
+# to level of despair skills	2157870819
+# to level of elemental weakness skills	3709513762
+# to level of enfeeble skills	3948285912
+# to level of temporal chains skills	1042153418
+# to level of vulnerability skills	3507701584
+# to limit for cold skills	919602716
+# to limit for elemental skills	1713927892
+# to limit for fire skills	605045744
+# to limit for lightning skills	890105549
+# to maximum endurance charges	1515657623
+# to maximum energy shield	3489782002
+# to maximum energy shield (local)	4052037485
+# to maximum frenzy charges	4078695
+# to maximum life	3299347043
+# to maximum life per charm	1188823771
+# to maximum life per socket filled	150391334
+# to maximum mana	1050105434
+# to maximum mana per socket filled	1036267537
+# to maximum power charges	227523295
+# to spirit	3981240776
+# to spirit for each of your empty charm slots	187400278
+# to spirit per socket filled	4163415912
+# to spirit while you have at least 200 dexterity	2694614739
+# to spirit while you have at least 200 intelligence	1282318918
+# to spirit while you have at least 200 strength	3044685077
+# to strength	4080418644
+# to strength and dexterity	538848803
+# to strength and intelligence	1535626285
+#% additional physical damage reduction	3771516363
+#% chance for an extra packs of monsters around vaal beacons in map	1359775981
+#% chance for charms you use to not consume charges	501873429
+#% chance for energy shield recharge to start when you kill an enemy	1618482990
+#% chance for flasks you use to not consume charges	311641062
+#% chance for lightning damage with hits to be lucky	2466011626
+#% chance for skills to retain 40% of glory on use	2749595652
+#% chance for spell damage with critical hits to be lucky	1133346493
+#% chance for spell skills to fire 2 additional projectiles	2910761524
+#% chance for spell skills to fire 8 additional projectiles in a circle	4224832423
+#% chance for trigger skills to refund half of energy spent	599320227
+#% chance on shocking enemies to created shocked ground	3578019404
+#% chance to add a vaal beacon unique monster to the map	3937291366
+#% chance to aggravate bleeding on hit	1009412152
+#% chance to aggravate bleeding on targets you critically hit with attacks	2438634449
+#% chance to aggravate bleeding on targets you hit with attacks	2705185939
+#% chance to avoid chaos damage from hits	1563503803
+#% chance to avoid cold damage from hits	3743375737
+#% chance to avoid death from hits	1689729380
+#% chance to avoid fire damage from hits	42242677
+#% chance to avoid lightning damage from hits	2889664727
+#% chance to avoid physical damage from hits	2415497478
+#% chance to avoid projectiles	3452269808
+#% chance to be inflicted with bleeding when hit	3423694372
+#% chance to be poisoned	4250009622
+#% chance to blind enemies on hit with attacks	318953428
+#% chance to block per undead minion	931878318
+#% chance to build an additional combo on hit	4258524206
+#% chance to create an additional remnant	2328443419
+#% chance to curse enemies with enfeeble on block	3830953767
+#% chance to deal your thorns damage to enemies you hit with melee attacks	2880019685
+#% chance to double projectiles of merging skills	2523260499
+#% chance to gain a charge when you kill an enemy	828533480
+#% chance to gain a frenzy charge when you consume a corpse	1752964332
+#% chance to gain a power charge on critical hit	3814876985
+#% chance to gain a power charge on hit	1453197917
+#% chance to gain an additional crystal from vaal beacons in map	1940774881
+#% chance to gain an additional random charge when you gain a charge	504210122
+#% chance to gain arcane surge when you deal a critical hit	446027070
+#% chance to gain archon of undeath when you create an offering	933355817
+#% chance to gain nature's archon when your plants overgrow	3518449420
+#% chance to gain onslaught on killing hits with this weapon	1881230714
+#% chance to gain volatility on kill	3749502527
+#% chance to inflict bleeding	2174054121
+#% chance to inflict bleeding on critical hit with spells	458230294
+#% chance to inflict bleeding on hit	1519615863
+#% chance to inflict exposure on hit	3602667353
+#% chance to intimidate enemies for 4 seconds on hit	78985352
+#% chance to intimidate enemies in your presence on kill	3645995347
+#% chance to knock back bleeding enemies with hits	2544310707
+#% chance to load a bolt into all crossbow skills on kill	3823990000
+#% chance to not destroy corpses when consuming them	965913123
+#% chance to poison on hit	795138349
+#% chance to poison on hit with attacks	3954735777
+#% chance to poison on hit with spell damage	1493211587
+#% chance to poison on hit with this weapon	3885634897
+#% chance when you gain a charge to gain an additional charge	1555237944
+#% chance when you gain a power charge to gain an additional power charge	3537994888
+#% chance when you reload a crossbow to be immediate	2760344900
+#% faster start of energy shield recharge	1782086450
+#% global chance to blind enemies on hit	2221570601
+#% increased amount of life leeched	2112395885
+#% increased amount of mana leeched	2839066308
+#% increased archon buff duration	2158617060
+#% increased area of effect	280731498
+#% increased area of effect for attacks	1840985759
+#% increased area of effect for attacks per 10 intelligence	434750362
+#% increased area of effect if you've killed recently	3481736410
+#% increased area of effect of curses	153777645
+#% increased armour	2866361420
+#% increased armour (local)	1062208444
+#% increased armour and energy shield	3321629045
+#% increased armour and evasion	2451402625
+#% increased armour break duration	2637470878
+#% increased armour from equipped body armour	1015576579
+#% increased armour, evasion and energy shield	3523867985
+#% increased armour, evasion and energy shield from equipped shield	2523933828
+#% increased arrow speed	1207554355
+#% increased attack and cast speed	2672805335
+#% increased attack and cast speed if you've summoned a totem recently	3910614548
+#% increased attack damage	2843214518
+#% increased attack damage while not on low mana	2462683918
+#% increased attack damage while on low life	4246007234
+#% increased attack damage while surrounded	2879725899
+#% increased attack speed	681332047
+#% increased attack speed (local)	210067635
+#% increased attack speed per 10 dexterity	889691035
+#% increased attack speed per 20 dexterity	720908147
+#% increased attack speed per 20 spirit	324579579
+#% increased attack speed per 25 dexterity	2241560081
+#% increased attack speed while a rare or unique enemy is in your presence	314741699
+#% increased attack speed while leeching	2055963604
+#% increased attack speed while missing runic ward	325171970
+#% increased attack speed while on full mana	4145314483
+#% increased attack speed while your companion is in your presence	299996
+#% increased attack speed with bows	3759735052
+#% increased attack speed with crossbows	1135928777
+#% increased attack speed with quarterstaves	3283482523
+#% increased attack speed with spears	1165163804
+#% increased attribute requirements	3639275092
+#% increased attributes	3143208761
+#% increased attributes per socket filled	2513318031
+#% increased bleeding duration	1459321413
+#% increased blind effect	1585769763
+#% increased block chance	4147897060
+#% increased block chance (local)	2481353198
+#% increased block chance against projectiles	3583542124
+#% increased block chance while sprinting	3239849486
+#% increased cast speed	2891184298
+#% increased cast speed during any mana flask effect	145581225
+#% increased cast speed if you've dealt a critical hit recently	1174076861
+#% increased cast speed per 20 spirit	34174842
+#% increased cast speed when on full life	656291658
+#% increased cast speed when on low life	1136768410
+#% increased cast speed while on full mana	1914226331
+#% increased chance for abyssal monsters in map to have abyssal modifiers	2789248444
+#% increased chance for desecrated currency from abysses in map	1710200734
+#% increased chance to be afflicted by ailments when hit	892489594
+#% increased chance to inflict ailments	1772247089
+#% increased chance to inflict bleeding	242637938
+#% increased chance to poison	3481083201
+#% increased chance to shock	293638271
+#% increased chance vaal beacon chests are rare in map	2514439422
+#% increased chance vaal beacons summon additional monsters in map	632698321
+#% increased chaos damage	736967255
+#% increased charges gained	3196823591
+#% increased charges per use	388617051
+#% increased charm charges gained	3585532255
+#% increased charm effect duration	1389754388
+#% increased chill duration on enemies	3485067555
+#% increased cold damage	3291658075
+#% increased cooldown recovery rate	1004011302
+#% increased cooldown recovery rate for grenade skills	1544773869
+#% increased cooldown recovery rate for throwing traps	3417757416
+#% increased corrupted charms effect duration	1571268546
+#% increased cost efficiency of skills used by totems	1397301201
+#% increased cost of skills for each 200 total mana spent recently	2650053239
+#% increased critical damage bonus	3556824919
+#% increased critical damage bonus for attack damage	3714003708
+#% increased critical damage bonus per power charge	4164870816
+#% increased critical damage bonus while shocked	2408983956
+#% increased critical damage bonus with spears	2456523742
+#% increased critical hit chance against marked enemies	1045789614
+#% increased critical hit chance for attacks	2194114101
+#% increased critical hit chance for spells	737908626
+#% increased critical hit chance with ambushing skills	2069915863
+#% increased critical spell damage bonus	274716455
+#% increased crossbow reload speed	3192728503
+#% increased curse duration	3824372849
+#% increased damage	2154246560
+#% increased damage against enemies with fully broken armour	2301718443
+#% increased damage against immobilised enemies	3120508478
+#% increased damage for each type of elemental ailment on enemy	3388405805
+#% increased damage if you have consumed a corpse recently	2118708619
+#% increased damage if you have used a skill from ready stance recently	3491867636
+#% increased damage over time	967627487
+#% increased damage over time per 100 maximum life	1855381243
+#% increased damage per curse on you	1019020209
+#% increased damage per minion	3399499561
+#% increased damage while at least 5 buried blades are in your presence	2504304878
+#% increased damage while channelling	3117350999
+#% increased damage while leeching	310246444
+#% increased damage while on low life	1513447578
+#% increased damage while on low mana	1482170859
+#% increased damage while shapeshifted	2440073079
+#% increased damage while you have a totem	2543331226
+#% increased damage while you have an active charm	627767961
+#% increased damage while your companion is in your presence	693180608
+#% increased damage with ambushing skills	4245807640
+#% increased damage with bow skills	1241625305
+#% increased damage with bows	4188894176
+#% increased damage with crossbows	427684353
+#% increased damage with daggers	3586984690
+#% increased damage with hits against rare and unique enemies	1852872083
+#% increased damage with hits against targets in your presence	4015438188
+#% increased damage with maces	1181419800
+#% increased damage with plant skills	2518900926
+#% increased damage with quarterstaves	4045894391
+#% increased damage with shades	218095694
+#% increased damage with spears	2696027455
+#% increased damage with swords	83050999
+#% increased damage with unarmed attacks	2037855018
+#% increased damage with warcries	1594812856
+#% increased decay inflicted per 100 maximum life	1969228249
+#% increased dexterity	4139681126
+#% increased duration (charm)	2541588185
+#% increased duration (flask)	1256719186
+#% increased duration of ailments on you	548070846
+#% increased duration of bleeding on you	1692879867
+#% increased duration of curses on you	2920970371
+#% increased duration of damaging ailments on enemies	1829102168
+#% increased duration of elemental ailments on enemies	2604619892
+#% increased duration of ignite, shock and chill on enemies	1062710370
+#% increased effect of arcane surge on you	2103650854
+#% increased effect of archon buffs on you	1180552088
+#% increased effect of expedition remnants in map	3078574625
+#% increased effect of fully broken armour	1879206848
+#% increased effect of notable passive skills in radius	4234573345
+#% increased effect of prefixes	1443502073
+#% increased effect of remnants in area	3078574625
+#% increased effect of small passive skills	1292410993
+#% increased effect of small passive skills in radius	1060572482
+#% increased effect of socketed augment items	2081918629
+#% increased effect of socketed runes	704409219
+#% increased effect of socketed soul cores	4065505214
+#% increased effect of suffixes	2475221757
+#% increased effect of your mark skills	712554801
+#% increased effectiveness of rare breach monsters in map	2895378479
+#% increased electrocution duration	1875900720
+#% increased elemental damage	3141070085
+#% increased elemental damage with attacks	387439868
+#% increased endurance charge duration	1170174456
+#% increased endurance, frenzy and power charge duration	2839036860
+#% increased energy shield	4015621042
+#% increased energy shield from equipped body armour	1195319608
+#% increased energy shield from equipped focus	3174700878
+#% increased energy shield recharge rate	2339757871
+#% increased energy shield recharge rate if you've blocked recently	1079292660
+#% increased energy shield recharge rate per 4 strength	2408276841
+#% increased energy shield recovery rate	988575597
+#% increased evasion and energy shield	1999113824
+#% increased evasion rating	2106365538
+#% increased evasion rating (local)	124859000
+#% increased evasion rating from equipped body armour	3509362078
+#% increased evasion rating if you have been hit recently	1073310669
+#% increased evasion rating if you've dodge rolled recently	1040569494
+#% increased evasion rating when on full life	88817332
+#% increased evasion rating while sprinting	1586136369
+#% increased expedition explosive area of effect in map	3039133122
+#% increased expedition explosive placement range in map	1539368271
+#% increased expedition explosive radius in map	3289828378
+#% increased expedition monster rarity in map	2905096233
+#% increased experience gain in map	57434274
+#% increased explicit critical modifier magnitudes	2393315299
+#% increased explicit elemental damage modifier magnitudes	231689132
+#% increased explicit resistance modifier magnitudes	1972391381
+#% increased explicit speed modifier magnitudes	363924732
+#% increased exposure effect	2074866941
+#% increased fire damage	3962278098
+#% increased flask charges gained	1836676211
+#% increased flask effect duration	3741323227
+#% increased flask life recovery rate	51994685
+#% increased flask mana recovery rate	1412217137
+#% increased freeze buildup if you've consumed an power charge recently	232701452
+#% increased freeze duration on enemies	1073942215
+#% increased global armour, evasion and energy shield	1177404658
+#% increased global armour, evasion and energy shield per socket filled	933768533
+#% increased global evasion rating when on low life	2695354435
+#% increased global physical damage	1310194496
+#% increased glory generation for banner skills	1869147066
+#% increased gold found in map (gold piles)	1276056105
+#% increased grenade damage	3131442032
+#% increased hazard area of effect	2880337602
+#% increased hazard critical damage bonus	69016033
+#% increased hazard critical hit chance	2519878906
+#% increased hazard damage	1697951953
+#% increased ignite duration on enemies	1086147743
+#% increased immobilisation buildup with ambushing skills	1365966703
+#% increased intelligence	656461285
+#% increased life and mana recovery from flasks	2310741722
+#% increased life flask charges gained	4009879772
+#% increased life recovery from flasks	821241191
+#% increased life recovery rate	3240073117
+#% increased life recovery rate per 5% missing unreserved life	3193713651
+#% increased life regeneration rate during effect of any life flask	1261076060
+#% increased lightning damage	2231156303
+#% increased magic pack size	1714706956
+#% increased magnitude of critical weakness inflicted	2004772241
+#% increased magnitude of damaging ailments you inflict with critical hits	440490623
+#% increased mana cost efficiency	4101445926
+#% increased mana cost efficiency if you have dodge rolled recently	3396435291
+#% increased mana cost efficiency of channelling skills	179271999
+#% increased mana cost efficiency of curses	2945444968
+#% increased mana cost efficiency of skills used by totems	519646095
+#% increased mana cost efficiency of spells	2653231923
+#% increased mana flask charges gained	3590792340
+#% increased mana recovery from flasks	2222186378
+#% increased maximum charges	1366840608
+#% increased maximum energy shield	2482852589
+#% increased maximum life	983749596
+#% increased maximum life per socket filled	2702182380
+#% increased maximum life per socketed grand spectrum	332217711
+#% increased maximum mana	2748665614
+#% increased maximum mana per socket filled	911712882
+#% increased melee damage	1002362373
+#% increased melee damage against heavy stunned enemies	2677352961
+#% increased minion accuracy rating	1718147982
+#% increased minion duration	999511066
+#% increased monster attack speed	1913583994
+#% increased monster cast speed	2488361432
+#% increased monster damage	1890519597
+#% increased monster movement speed	2306522833
+#% increased movement speed	2250533757
+#% increased movement speed penalty from using skills while moving	2590797182
+#% increased movement speed penalty while readied	227374493
+#% increased movement speed per frenzy charge	1541516339
+#% increased movement speed when on full life	3393547195
+#% increased movement speed while affected by an ailment	610276769
+#% increased movement speed while in stealth	2288454660
+#% increased movement speed while sprinting	3107707789
+#% increased number of rare expedition monsters in map	2694800111
+#% increased pack size for monsters around vaal beacons in map	890040946
+#% increased pack size in map	2017682521
+#% increased parried debuff duration	3401186585
+#% increased parry damage	1569159338
+#% increased physical damage	1509134228
+#% increased pin duration	3985867204
+#% increased poison duration	2011656677
+#% increased poison duration on you	3301100256
+#% increased power charge duration	3872306017
+#% increased presence area of effect	101878827
+#% increased projectile damage	1839076647
+#% increased projectile speed	3759663284
+#% increased projectile speed for spell skills	3359797958
+#% increased projectile speed with this weapon	535217483
+#% increased quantity of artifacts dropped by monsters	4219583418
+#% increased quantity of expedition artifacts dropped by monsters in map	4219583418
+#% increased quantity of expedition logbooks dropped by runic monsters	1083387327
+#% increased quantity of gold dropped by slain enemies	3175163625
+#% increased quantity of hiveblood found in map	2778285247
+#% increased quantity of items dropped by map bosses	3119172063
+#% increased quantity of items found in map	2390685262
+#% increased quantity of waystones dropped by map bosses	1457896329
+#% increased quantity of waystones found in map	2777224821
+#% increased quantity of wombgifts found in map	472809816
+#% increased rarity of items dropped by enemies killed with a critical hit	21824003
+#% increased rarity of items dropped by map bosses	4255069232
+#% increased rarity of items found	3917489142
+#% increased rarity of items found in map	2306002879
+#% increased rarity of items found per socket filled	313223231
+#% increased rarity of items found when on low life	2929867083
+#% increased recovery rate	173226756
+#% increased reload speed	710476746
+#% increased reservation efficiency of companion skills	3413635271
+#% increased reservation efficiency of herald skills	1697191405
+#% increased reservation efficiency of minion skills	1805633363
+#% increased reservation efficiency of remnant skills	1350127730
+#% increased reservation efficiency of skills	2587176568
+#% increased reservation efficiency of skills per idol in your equipment	49738426
+#% increased reservation efficiency of skills which create undead minions	2308632835
+#% increased reservation efficiency of totem skills	3304468325
+#% increased shade duration	2401517567
+#% increased shock duration	3668351662
+#% increased skill effect duration	3377888098
+#% increased skill effect duration for grenade skills	1365232741
+#% increased skill speed	970213192
+#% increased skill speed if you've consumed a frenzy charge recently	3313255158
+#% increased skill speed while in storm skills you use yourself	1631992509
+#% increased skill speed while on full mana	2725099819
+#% increased skill speed while shapeshifted	918325986
+#% increased speed of recoup effects	2363593824
+#% increased spell damage	2974417149
+#% increased spell damage during any flask effect	1014398896
+#% increased spell damage for each 200 total mana you have spent recently	347220474
+#% increased spell damage per 10 intelligence	2818518881
+#% increased spell damage per 10 spirit	2412053423
+#% increased spell damage per 10 unreserved spirit	2075618365
+#% increased spell damage per 100 maximum life	3491815140
+#% increased spell damage per 100 maximum mana	1850249186
+#% increased spell damage while on full energy shield	3176481473
+#% increased spell damage while wielding a melee weapon	4136346606
+#% increased spell damage with spells that cost life	1373860425
+#% increased spell physical damage	2768835289
+#% increased spirit reservation efficiency of skills	53386210
+#% increased stack size of simulacrum splinters found in map	3836551197
+#% increased strength	734614379
+#% increased strength requirement	295075366
+#% increased stun duration	748522257
+#% increased stun recovery	2511217560
+#% increased surrounded area of effect	909236563
+#% increased thorns damage	1315743832
+#% increased thorns damage if you've consumed an endurance charge recently	806994543
+#% increased totem damage	3851254963
+#% increased totem damage per curse on you	2639983772
+#% increased totem duration	2357996603
+#% increased totem placement speed	3374165039
+#% increased trap damage	2941585404
+#% increased warcry buff effect	3037553757
+#% increased warcry cooldown recovery rate	4159248054
+#% increased warcry speed	1316278494
+#% increased weapon damage per 10 strength	1791136590
+#% increased weapon swap speed	3233599707
+#% less armour, evasion and energy shield	1803659985
+#% less damage	1274947822
+#% less damage taken if you have not been hit recently	67637087
+#% less damage taken of each elemental damage type per matching adaptation	130984807
+#% less effect of curses on monsters	3796523155
+#% less flask charges used	3749630567
+#% less maximum life	1633735772
+#% less maximum mana	3045154261
+#% less minimum physical attack damage	2423248184
+#% less movement and skill speed per dodge roll in the past 20 seconds	3156445245
+#% less movement speed	2146799605
+#% less poison duration	785351631
+#% maximum player resistances	3376488707
+#% monster elemental resistances	1054098949
+#% more armour from equipped body armour	964903593
+#% more attack damage	412462523
+#% more damage against heavy stunned enemies	1264234372
+#% more energy shield recharge rate while on low energy shield	3867758038
+#% more freeze duration on enemies	3896179999
+#% more ignite duration	1953229354
+#% more life flask recovery	1972661424
+#% more mana recovery from flasks	3076544644
+#% more maximum physical attack damage	3735888493
+#% more recovery if used while on low life	886931978
+#% more recovery if used while on low mana	3276224428
+#% more spell cold damage	1545988421
+#% more spell damage	2886964002
+#% more spell damage while wielding a melee weapon	1471804875
+#% more spell damage with spells that cost life	2473828449
+#% more spell fire damage	1727490735
+#% more spell physical damage	3353271318
+#% of armour also applies to chaos damage	3972229254
+#% of armour also applies to elemental damage	3362812763
+#% of armour also applies to fire damage	3897831687
+#% of blood loss on enemies leeched as life on killing blow	889764165
+#% of charges consumed by used charms are granted to your life flasks	2369960685
+#% of charges consumed by used life flasks are granted to your charms	2020463573
+#% of cold damage converted to lightning damage	1686824704
+#% of cold damage from hits taken as fire damage	1189760108
+#% of cold damage taken recouped as life	3679418014
+#% of current energy shield also grants elemental damage reduction	2342939473
+#% of damage from hits is taken from your nearest totem's life before you	2762445213
+#% of damage from hits is taken from your spectres' life before you	54812069
+#% of damage is taken from mana before life	458438597
+#% of damage is taken from mana before life while not on low mana	679019978
+#% of damage taken bypasses energy shield	2448633171
+#% of damage taken during effect recouped as life	3598623697
+#% of damage taken from deflected hits recouped as life	3471443885
+#% of damage taken from enemies with an open weakness recouped as life	2285766967
+#% of damage taken recouped as life	1444556985
+#% of damage taken recouped as life, mana and energy shield	2319832234
+#% of damage taken recouped as mana	472520716
+#% of elemental damage converted to chaos damage	2295988214
+#% of elemental damage converted to cold damage	210092264
+#% of elemental damage converted to fire damage	40154188
+#% of elemental damage converted to lightning damage	289540902
+#% of elemental damage from hits taken as chaos damage	1175213674
+#% of elemental damage taken recouped as energy shield	2896115339
+#% of elemental damage taken recouped as life	3348123876
+#% of evasion rating also grants chaos damage reduction	1909899819
+#% of evasion rating also grants elemental damage reduction	2733471571
+#% of fire damage converted to cold damage	3503160529
+#% of fire damage converted to lightning damage	2772033465
+#% of fire damage from hits taken as physical damage	3205239847
+#% of fire damage prevented recouped as life	228082522
+#% of fire damage taken as cold damage	4108426433
+#% of fire damage taken recouped as life	1742651309
+#% of leech is instant	3561837752
+#% of life leeched from targets affected by abyssal wasting is instant	3658708511
+#% of life recovery from flasks also applies to mana	1559012627
+#% of lightning damage converted to chaos damage	2109189637
+#% of lightning damage converted to cold damage	3627052716
+#% of lightning damage from hits taken as fire damage	3375859421
+#% of lightning damage taken as cold damage	3198708642
+#% of lightning damage taken recouped as life	2970621759
+#% of mana leeched from targets affected by abyssal wasting is instant	546201303
+#% of mana recovery from flasks also applies to life	3559405923
+#% of maximum life converted to energy shield	2458962764
+#% of melee physical damage taken reflected to attacker	1092987622
+#% of non-fire damage is taken as fire damage	2869634113
+#% of parry physical damage converted to cold damage	2089152298
+#% of physical damage dealt by your hits causes blood loss	70760090
+#% of physical damage from hits taken as chaos damage	4129825612
+#% of physical damage from hits taken as fire damage	3342989455
+#% of physical damage from hits taken as lightning damage	425242359
+#% of physical damage prevented recouped as life	1374654984
+#% of physical damage taken as chaos damage	4228756144
+#% of physical damage taken as fire damage	1004468512
+#% of physical damage taken as lightning damage while blocking	321970274
+#% of recovery applied instantly	2503377690
+#% of skill mana costs converted to life costs	2480498143
+#% of spell damage leeched as life	782941180
+#% of spell mana cost converted to life cost	3544050945
+#% of thorns damage leeched as life	1753977518
+#% of volatility physical damage taken as cold damage	3190121041
+#% reduced armour break taken	2712223935
+#% reduced charm charges used	1570770415
+#% reduced chill duration on you	1874553720
+#% reduced effect of chill on you	1478653032
+#% reduced effect of curses on you	3407849389
+#% reduced effect of shock on you	3801067695
+#% reduced flask charges used	644456512
+#% reduced freeze duration on you	2160282525
+#% reduced ignite duration on you	986397080
+#% reduced magnitude of ignite on you	1269971728
+#% reduced mana cost of skills	474294393
+#% reduced shock duration on you	99927264
+#% surpassing chance for slam skills to cause an aftershock	1157523820
+#% surpassing chance to create an additional fissure	202130147
+#% surpassing chance to extract an additional impale	2158964500
+#% surpassing chance to fire an additional projectile	1347539079
+#% surpassing chance to pierce a target	2321178454
+#% to all elemental resistances	2901986750
+#% to all elemental resistances per power charge	2593644209
+#% to all elemental resistances per rune in your equipment	2136270435
+#% to all elemental resistances per socket filled	2593651571
+#% to all elemental resistances per socketed grand spectrum	242161915
+#% to all maximum elemental resistances	1978899297
+#% to all maximum resistances	569299859
+#% to block chance	1702195217
+#% to block chance per 10% of maximum mana you have	400688688
+#% to block chance while holding a focus	3122852693
+#% to chaos resistance	2923486259
+#% to chaos resistance per socket filled	1123023256
+#% to cold and chaos resistances	3393628375
+#% to cold and lightning resistances	4277795662
+#% to cold resistance	4220027924
+#% to critical damage bonus	2694482655
+#% to critical hit chance	518292764
+#% to fire and chaos resistances	378817135
+#% to fire and cold resistances	2915988346
+#% to fire and lightning resistances	3441501978
+#% to fire resistance	3372524247
+#% to fire resistance while on low life	38301299
+#% to fire spell critical hit chance	3399401168
+#% to lightning and chaos resistances	3465022881
+#% to lightning resistance	1671376347
+#% to maximum block chance	480796730
+#% to maximum chaos resistance	1301765461
+#% to maximum cold resistance	3676141501
+#% to maximum fire resistance	4095671657
+#% to maximum lightning resistance	1011760251
+#% to quality of all skills	3655769732
+#% to spell critical hit chance	791835907
+#% to thorns critical hit chance	2715190555
+#% to unarmed melee attack critical hit chance	3613173483
+-# second to base energy shield recharge delay	4231559485
+-# seconds to minion revival timer when you cast bunkerbuster	153446468
+1 to maximum spirit per # maximum life	1345486764
+1% more unarmed damage per # strength	3452816629
+abyss cracks have #% chance to spawn all monsters as at least magic	1388221282
+abyss pits have #% chance to spawn all monsters as at least magic	4157613372
+abyssal wasting also applies #% to cold resistance	3979226081
+abyssal wasting also applies #% to fire resistance	2991563371
+abyssal wasting also applies #% to lightning resistance	1726353460
+abysses in area have #% increased chance to lead to an abyssal depths	2722831300
+abysses in map have #% increased chance to lead to an abyssal depths	2722831300
+abysses in map spawn #% increased monsters	944630113
+add #% of maximum energy shield to your ailment threshold	3248607513
+add #% of maximum energy shield to your stun threshold	3102607795
+adds # to # chaos damage	2223678961
+adds # to # chaos damage to attacks	674553446
+adds # to # cold damage	1037193709
+adds # to # cold damage to attacks	4067062424
+adds # to # fire damage	709508406
+adds # to # fire damage to attacks	1573130764
+adds # to # lightning damage	3336890334
+adds # to # lightning damage to attacks	1754445556
+adds # to # lightning damage to unarmed melee hits	3835522656
+adds # to # physical damage	1940865751
+adds # to # physical damage to attacks	3032590688
+aftershocks of slam skills have #% chance to create jagged ground	2287006936
+allies in your presence deal #% increased damage	1798257884
+allies in your presence gain #% of damage as extra chaos damage	4258251165
+allies in your presence gain #% of damage as extra fire damage	2173791158
+allies in your presence have #% increased attack speed	1998951374
+allies in your presence have #% increased cast speed	289128254
+allies in your presence have #% increased critical damage bonus	3057012405
+allies in your presence have #% increased critical hit chance	1250712710
+allies in your presence have #% to all elemental resistances	3850614073
+allies in your presence regenerate #% of their maximum life per second	3081479811
+allocates # sinister jewel sockets	3929993388
+ancestrally boosted attacks deal #% increased damage	3248534916
+apply # critical weakness to enemies when consuming a mark on them	2280697754
+archon recovery period expires #% faster	2586152168
+area has #% chance to contain a shrine	2571125745
+area has #% chance to contain a strongbox	2388936716
+area has #% chance to contain an essence	4098286334
+area has #% chance to contain four additional abysses	2890355696
+area has #% increased chance to contain a summoning circle	267210597
+area has #% increased chance to contain azmeri spirits	3815617979
+area has #% increased chance to contain essences	1825943485
+area has #% increased chance to contain rogue exiles	1352729973
+area has #% increased chance to contain shrines	689816330
+area has #% increased chance to contain strongboxes	4279535856
+attack projectiles return if they pierced at least # times	2720781168
+attacks cost an additional #% of your maximum mana	2157692677
+attacks gain #% of damage as extra cold damage	1484500028
+attacks gain #% of damage as extra fire damage	1049080093
+attacks gain #% of physical damage as extra chaos damage	261503687
+attacks gain added physical damage equal to #% of their life cost	755071031
+attacks have added maximum lightning damage equal to #% of maximum mana	3258071686
+attacks have added physical damage equal to #% of maximum life	2723294374
+attacks with this weapon penetrate #% chaos resistance	3762412853
+aura skills have #% increased magnitudes	315791320
+banner skills have #% increased area of effect	429143663
+banner skills have #% increased duration	2720982137
+base critical hit chance for attacks with weapons is #%	2635559734
+bear skills convert #% of physical damage to fire damage	4287372938
+bleeding you inflict deals damage #% faster	3828375170
+blocking damage poisons the enemy as though dealing # base chaos damage	4195198267
+bow attacks have #% surpassing chance to fire an additional projectile	2463230181
+bow attacks sacrifice a random reviving minion to fire # additional arrows	151300265
+breaches in map contain # additional clasped hand	2224050171
+breaches in map have #% increased pack size	1210760818
+breaches in map open and close #% faster	2504358770
+breaches in map spawn #% increased magic monsters	1090596078
+break #% increased armour	1776411443
+break #% of armour on heavy stunning an enemy	3419511257
+break armour equal to #% of physical damage dealt	1103616075
+break your armour equal to #% of physical damage you deal with hits	3845528966
+breaks # armour on hit	289086688
+breaks armour equal to #% of damage from hits with this weapon	949573361
+cascadable spells have #% chance to echo	4015291326
+causes daze buildup equal to #% of damage dealt	1559935218
+channelling skills deal #% increased damage	2733285506
+charms applied to you have #% increased effect	3480095574
+charms gain # charge per second	185580205
+companions deal #% increased damage	234296660
+companions deal #% increased damage per idol in your equipment	2472650718
+companions deal #% increased damage to your marked targets	1067622524
+companions have #% increased attack speed	666077204
+companions have #% increased maximum life	1805182458
+conquered attribute passive skills also grant # to all attributes	2552484522
+conquered attribute passive skills also grant # to dexterity	1938221597
+conquered attribute passive skills also grant # to intelligence	3116427713
+conquered attribute passive skills also grant # to strength	3871530702
+conquered attribute passive skills also grant # to tribute	1119086588
+conquered small passive skills also grant #% increased armour	970480050
+conquered small passive skills also grant #% increased attack damage	8816597
+conquered small passive skills also grant #% increased chaos damage	2601021356
+conquered small passive skills also grant #% increased elemental damage	4240116297
+conquered small passive skills also grant #% increased energy shield	2780670304
+conquered small passive skills also grant #% increased evasion rating	468694293
+conquered small passive skills also grant #% increased physical damage	1829333149
+conquered small passive skills also grant #% increased spell damage	3038857426
+conquered small passive skills also grant #% increased stun threshold	2475870935
+conquered small passive skills also grant minions deal #% increased damage	3343033032
+consumes all charges when used to grant bloodwell for # seconds	3108160764
+convert #% of fire damage with mace skills to cold damage	1683568809
+critical hits break # armour	22175330
+critical hits with spells apply # stack of critical weakness	1550131834
+curse skills have #% increased cast speed	2378065031
+curse skills have #% increased skill effect duration	1435748744
+dagger skills have #% chance to double number of projectiles fired	1441405520
+damage penetrates #% cold resistance	3417711605
+damage penetrates #% elemental resistances	2101383955
+damage penetrates #% fire resistance	2653955271
+damage penetrates #% lightning resistance	818778753
+damaging ailments deal damage #% faster	538241406
+deal #% of overkill damage to enemies within 2 metres of the enemy killed	1993713050
+deals #% of current mana as chaos damage to you when effect ends	3311259821
+defend with #% of armour while you have energy shield	1539671749
+deferring favours at ritual altars in map costs #% increased tribute	1345835998
+delirious monsters killed in map provide #% increased reward progress	3428124128
+delirium encounters in map are #% more likely to spawn unique bosses	3962960008
+delirium fog in map applies #% increased deliriousness to players	1769611692
+delirium fog in map dissipates #% faster	3350944114
+delirium fog in map lasts # additional seconds before dissipating	3226351972
+delirium fog in map spawns #% increased fracturing mirrors	551040294
+delirium fog in map spawns #% increased mirror shards	900933517
+delirium monsters in area have #% increased pack size	3465791711
+delirium monsters in map have #% increased pack size	3465791711
+empowered attacks deal #% increased damage	1569101201
+enemies frozen by you take #% increased damage	849085925
+enemies hindered by you take #% increased chaos damage	1746561819
+enemies hindered by you take #% increased elemental damage	212649958
+enemies hindered by you take #% increased physical damage	359357545
+enemies immobilised by you take #% less damage	1613322341
+enemies in your presence are ignited as though dealt # base fire damage	1433051415
+enemies in your presence gain #% of damage as extra chaos damage	1224838456
+enemies in your presence have #% to fire resistance	990363519
+enemies in your storms have #% to all elemental resistances	1427421137
+enemies you curse have #% to chaos resistance	1772929282
+enemies you mark take #% increased damage	2083058281
+equipment and skill gems have #% increased attribute requirements	752930724
+every 3 seconds, consume a nearby corpse to recover #% of maximum life	3764198549
+every 5 rage also grants #% of damage taken recouped as life	1895552497
+every rage also grants #% increased armour	2995914769
+every rage also grants #% increased physical damage taken	70236565
+excess life recovery added as guard for # seconds	636464211
+expeditions have +#% surpassing chance to duplicate runic monsters in map	779964546
+expeditions in map have # remnant	3753446846
+favours deferred at ritual altars in map reappear #% sooner	28208665
+favours rerolled at ritual altars in map have #% chance to cost no tribute	937291386
+flasks gain # charges per second	731781020
+fragment skills deal #% increased damage	3127297696
+gain # daresso's dance whenever you consume a frenzy charge	985081054
+gain # darkness on hit with chaos skills	3834562438
+gain # guard for 0.5 seconds per combo expended when using skills	2443032293
+gain # leviathan scales for each endurance charge you consume	59125586
+gain # life flask charges when you consume a corpse	2143941402
+gain # mana flask charges when you consume a corpse	1270348759
+gain # rage when critically hit by an enemy	1466716929
+gain # rage when hit by an enemy during effect	555311715
+gain #% of damage as chaos damage per undead minion	997343726
+gain #% of damage as extra chaos damage	3398787959
+gain #% of damage as extra chaos damage while you are missing runic ward	4011431182
+gain #% of damage as extra cold damage	2505884597
+gain #% of damage as extra cold damage against frozen targets	2679696726
+gain #% of damage as extra cold damage while you are missing runic ward	2888350852
+gain #% of damage as extra cold damage with spells	825116955
+gain #% of damage as extra fire damage	3015669065
+gain #% of damage as extra fire damage per sacrificial flame	3197803470
+gain #% of damage as extra fire damage while you are missing runic ward	589361270
+gain #% of damage as extra fire damage with spells	1321054058
+gain #% of damage as extra lightning damage	3278136794
+gain #% of damage as extra lightning damage with spells	323800555
+gain #% of damage as extra physical damage	4019237939
+gain #% of damage as fire damage per 1% chance to block	2771095426
+gain #% of elemental damage as extra cold damage	1158842087
+gain #% of elemental damage as extra fire damage	701564564
+gain #% of elemental damage as extra lightning damage	3550887155
+gain #% of evasion rating as extra ailment threshold	3846708615
+gain #% of evasion rating as extra armour	1546604934
+gain #% of maximum life as extra maximum energy shield	1228337241
+gain #% of maximum mana as armour	514290151
+gain #% of maximum mana as extra maximum energy shield	3027830452
+gain #% of physical damage as extra cold damage	758893621
+gain #% of physical damage as extra damage of a random element	915546383
+gain #% of physical damage as extra fire damage	1936645603
+gain 0% to #% increased movement speed at random when hit, until hit again	796381300
+gain 1 frenzy charge every # second while at maximum sacrificial flame	1572579203
+gain a power charge every # seconds while sprinting	2568794419
+gain cold thorns damage equal to #% of your maximum mana	1435496528
+gain deflection rating equal to #% of armour	1752419596
+gain deflection rating equal to #% of evasion rating	3033371881
+gain deflection rating equal to #% of missing armour	1240366329
+gain finality for # seconds per combo expended when using skills	4010198893
+gain guard equal to current runic ward for # seconds when effect ends	3069759106
+gain guard for 4 seconds equal to #% of damage blocked	934192761
+gain unholy might for # second when your minions revive	2468063514
+gains # charges per second	1873752457
+grants #% of life recovery to minions	2416869319
+grenade skills have +# cooldown use	2250681686
+grenades have #% chance to activate a second time	538981065
+has # charm slot	2582079000
+hazards have #% surpassing chance to rearm	3459470913
+herald skills deal #% increased damage	21071013
+hits against you break armour equal to #% of physical damage	1181142821
+hits against you have #% reduced critical damage bonus	3855016469
+hits against you have #% reduced critical damage bonus per socket filled	701923421
+hits have #% chance to ignore enemy monster physical damage reduction	2839577586
+hits have #% increased critical hit chance against you	4270096386
+hits with this weapon penetrate #% cold resistance	1740229525
+hits with this weapon penetrate #% cold resistance against frozen enemies	4154621190
+hits with this weapon penetrate #% fire resistance	3398283493
+hits with this weapon penetrate #% lightning resistance	2387539034
+ignites you inflict deal damage #% faster	2443492284
+ignites you inflict on blinded targets deal damage #% faster	2799651041
+impales # time on hit with slam skills	2852392113
+inflict corrupted blood equal to #% of your maximum life when you block	964605491
+inflicts corrupted blood equal to #% of physical hit damage	4272554393
+intimidate enemies on block for # second	3703496511
+invocated skills have #% increased maximum energy	1615901249
+invocated spells deal #% increased damage	2880392358
+invocated spells deal #% more damage	3710790978
+invocated spells have #% chance to consume half as much energy	3711973554
+leech #% of physical attack damage as life	2557965901
+leech #% of physical attack damage as life against ignited enemies	1527117256
+leech #% of physical attack damage as mana	707457662
+leech life #% faster	1570501432
+leeches #% of maximum life when you cast a spell	335699483
+leeches #% of physical damage as life	55876295
+leeches #% of physical damage as mana	669069897
+life flasks gain # charges per second	1102738251
+lightning skills chain # times	4123841473
+lose # daresso's dance when you take damage from a hit	3140122343
+lose # endurance charge when you take damage from a deflected hit	502237650
+lose # life when you use a skill	1902409192
+lose #% life per second while you have no runic ward during effect	1147913864
+lose #% of maximum life per second	1661347488
+lose #% of maximum life per second while you have a soul	1921812304
+mana flasks gain # charges per second	2200293569
+map boss has +#% chance to drop a waystone of the current tier or higher	1314787770
+map bosses grant #% increased experience	3860150265
+map bosses have # additional modifier	1458461453
+map contains # additional abysses	3490187949
+map contains # additional azmeri spirit	358129101
+map contains # additional strongboxes	3240183538
+map contains #% increased number of runic monster markers	1640965354
+map has # additional random modifier	588512487
+map has #% chance to contain an additional breach	3049505189
+map has #% chance to contain four additional abysses	2890355696
+map has #% chance to contain three additional breaches	2440265466
+map has #% increased chance to contain a summoning circle	267210597
+map has #% increased chance to contain azmeri spirits	3815617979
+map has #% increased chance to contain essences	1825943485
+map has #% increased chance to contain rogue exiles	1352729973
+map has #% increased chance to contain shrines	689816330
+map has #% increased chance to contain strongboxes	4279535856
+map has #% increased magic monsters	3873704640
+map has #% increased monster rarity	4142653832
+map has #% increased number of rare monsters	3793155082
+map is inhabited by # additional rogue exile	3550168289
+mark skills have #% increased skill effect duration	2594634307
+mark skills have #% increased use speed	1714971114
+melee skills have #% increased detonation time	113503923
+meta skills gain #% increased energy	4236566306
+meta skills gain #% increased energy while on full mana	173471035
+meta skills have #% increased reservation efficiency	1672384027
+minions break armour equal to #% of physical damage dealt	195270549
+minions cause #% increased stun buildup	2528874562
+minions deal #% increased damage	1589917703
+minions deal #% increased damage if you've hit recently	2337295272
+minions deal #% increased damage per 100 of your maximum life	4055634389
+minions deal #% increased damage with command skills	3742865955
+minions gain #% of their maximum life as extra maximum energy shield	943702197
+minions have #% additional physical damage reduction	3119612865
+minions have #% chance to inflict gruelling madness on hit	1486714289
+minions have #% increased area of effect	3811191316
+minions have #% increased attack and cast speed	3091578504
+minions have #% increased cooldown recovery rate	1691403182
+minions have #% increased critical damage bonus	1854213750
+minions have #% increased critical hit chance	491450213
+minions have #% increased critical hit chance per 100 of your maximum life	4239475342
+minions have #% increased immobilisation buildup	1485480327
+minions have #% increased magnitude of damaging ailments	953593695
+minions have #% increased maximum life	770672621
+minions have #% increased movement speed	174664100
+minions have #% increased skill speed with command skills	73032170
+minions have #% surpassing chance to fire an additional projectile	1797815732
+minions have #% to all elemental resistances	1423639565
+minions have #% to chaos resistance	3837707023
+minions regenerate #% of maximum life per second	2479683456
+minions revive #% faster	2639966148
+minions revive #% faster if all your minions are companions	3634268666
+monster damage penetrates #% elemental resistances	1898978455
+monster damage penetrates #% of cold resistance	1138708335
+monster damage penetrates #% of fire resistance	3588388638
+monster damage penetrates #% of lightning resistance	3093465148
+monsters break armour equal to #% of physical damage dealt	1879340377
+monsters deal #% of damage as extra chaos	2200661314
+monsters deal #% of damage as extra cold	211727
+monsters deal #% of damage as extra fire	92381065
+monsters deal #% of damage as extra lightning	512071314
+monsters fire # additional projectiles	1309819744
+monsters gain #% of maximum life as extra maximum energy shield	2887760183
+monsters have #% chance to inflict bleeding on hit	2506820610
+monsters have #% chance to poison on hit	95221307
+monsters have #% critical damage bonus	57326096
+monsters have #% increased area of effect	1708461270
+monsters have #% increased armour, evasion and energy shield	3906866585
+monsters have #% increased attack, cast and movement speed	3909654181
+monsters have #% increased critical hit chance	2753083623
+monsters have #% increased effectiveness	2065500219
+monsters have #% increased shock chance	1984618452
+monsters sacrificed at ritual altars in map grant #% increased tribute	159726667
+monsters take #% reduced extra damage from critical hits	337935900
+non-channelling skills deal #% increased spell damage per 100 maximum life	1027889455
+non-channelling skills deal #% increased spell damage per 100 maximum mana	3843734793
+non-channelling spells cost an additional #% of your maximum life	1920747151
+notable passive skills in radius also grant # to maximum rage	1846980580
+notable passive skills in radius also grant # to spirit	3991877392
+notable passive skills in radius also grant #% increased area of effect	3391917254
+notable passive skills in radius also grant #% increased attack speed	2822644689
+notable passive skills in radius also grant #% increased bleeding duration	1505023559
+notable passive skills in radius also grant #% increased blind effect	2912416697
+notable passive skills in radius also grant #% increased block chance	3821543413
+notable passive skills in radius also grant #% increased cast speed	1022759479
+notable passive skills in radius also grant #% increased curse magnitudes	2770044702
+notable passive skills in radius also grant #% increased dexterity	2717786748
+notable passive skills in radius also grant #% increased freeze buildup	1087531620
+notable passive skills in radius also grant #% increased ignite magnitude	253641217
+notable passive skills in radius also grant #% increased intelligence	40618390
+notable passive skills in radius also grant #% increased maximum life	160888068
+notable passive skills in radius also grant #% increased maximum mana	2589572664
+notable passive skills in radius also grant #% increased movement speed	844449513
+notable passive skills in radius also grant #% increased pin buildup	1944020877
+notable passive skills in radius also grant #% increased poison duration	221701169
+notable passive skills in radius also grant #% increased projectile speed	1777421941
+notable passive skills in radius also grant #% increased strength	1842384813
+notable passive skills in radius also grant #% increased stun buildup	4173554949
+notable passive skills in radius also grant #% to chaos resistance	248192092
+notable passive skills in radius also grant #% to cold resistance	3946450303
+notable passive skills in radius also grant #% to fire resistance	2670212285
+notable passive skills in radius also grant #% to lightning resistance	1687542781
+notable passive skills in radius also grant #% to maximum chaos resistance	1731760476
+notable passive skills in radius also grant #% to maximum cold resistance	1862508014
+notable passive skills in radius also grant #% to maximum fire resistance	4151994709
+notable passive skills in radius also grant gain # rage on melee hit	2969557004
+offering skills have #% increased buff effect	3191479793
+offering skills have #% increased duration	2957407601
+offerings have #% increased maximum life	3787460122
+opening blows leech #% of physical attack damage as life	2352969338
+parrying applies # stack of critical weakness	2104138899
+players gain #% reduced flask charges	2549889921
+players have #% less recovery rate of life and energy shield	4181072906
+players have #% more armour, evasion and energy shield	3510648768
+players have #% more cooldown recovery rate	941368244
+players have #% more maximum life and energy shield	3119282240
+players have #% more recovery rate of life, mana and energy shield	1310597900
+prevent #% of damage from deflected hits	3552135623
+prevent #% of damage from deflected hits while you have a magic barrier	3427544844
+projectile attacks have #% chance to chain	1028592286
+projectiles deal #% increased damage with hits against enemies within 2m	2468595624
+projectiles from spells chain +# times	1517628125
+projectiles have #% additional chance to chain	3919642001
+projectiles have #% chance for an additional projectile when forking	3003542304
+projectiles have #% chance to chain an additional time from terrain	4081947835
+projectiles split towards # targets	3464380325
+rare monsters have a #% surpassing chance to have an additional modifier	3732878551
+recover # mana when you kill an enemy with a critical hit	1589610893
+recover # runic ward when a charm is used	554145967
+recover # runic ward when you block	1568848828
+recover #% of maximum life for each endurance charge consumed	939832726
+recover #% of maximum life on kill	2023107756
+recover #% of maximum life on killing a poisoned enemy	1781372024
+recover #% of maximum life per poison affecting enemies you kill	2535713562
+recover #% of maximum life when you block	2442647190
+recover #% of maximum life when you expend at least 10 combo	4033618138
+recover #% of maximum life when you use a warcry	1040141381
+recover #% of maximum mana on kill	1030153674
+recover #% of maximum mana on kill (jewel)	1604736568
+recover #% of maximum mana when a charm is used	4121454694
+recover #% of maximum mana when you consume a power charge	346374719
+recover #% of maximum mana when you expend at least 10 combo	2991045011
+recover #% of your maximum life when an enemy dies in your presence	3503117295
+recover #% of your maximum mana when an enemy dies in your presence	2456226238
+recover #% of your maximum mana when you block	3041288981
+recover energy shield equal to #% of armour over 4 seconds when you block	1574714713
+recover life equal to #% of mana flask's recovery amount when used	2716923832
+recover mana equal to #% of life flask's recovery amount when used	3891350097
+regenerate # life per second for every 10 intelligence	1312381104
+regenerate # life per second per maximum energy shield	3276271783
+regenerate #% of maximum life per second	836936635
+regenerate #% of maximum life per second if you have been hit recently	2201614328
+regenerate #% of maximum life per second while ignited	302024054
+regenerate #% of maximum life per second while on low life	3942946753
+regenerate #% of maximum life per second while surrounded	2002533190
+regenerate #% of maximum runic ward per second during effect	1106321864
+regenerate mana equal to #% of maximum life per second	469662523
+remnants you create have #% increased effect	1999910726
+repeatable attacks have #% chance to repeat an additional time	3182919012
+repeatable spells have #% chance to repeat an additional time	3813829651
+rerolling favours at ritual altars in map costs #% increased tribute	2282052746
+right ring slot: projectiles from spells chain +# times	1555918911
+ritual favours in area have #% increased chance to be omens	4219853180
+ritual favours in map have #% increased chance to be omens	4219853180
+sand disks have #% increased area of effect	1876670776
+sealed skills have # to maximum seals	4147510958
+sealed skills have #% increased seal gain frequency	3384867265
+shades have #% increased maximum life	3725547027
+skills deal #% increased damage per connected red support gem	3947148752
+skills from corrupted gems have #% of mana costs converted to life costs	2035336006
+skills gain #% of damage as chaos damage per 3 life cost	4117005593
+skills gain #% of mana cost as extra life cost	3605834869
+skills generate # glory when you warcry	4264461288
+skills have # seconds to cooldown	396200591
+skills have #% chance to not expend their cooldowns when used	1571939898
+skills have #% increased skill speed per connected green support gem	1943936136
+skills have #% longer perfect timing window during effect	3982604001
+skills have +# to limit	2942704390
+skills have a #% chance to not consume glory	3200877707
+skills have a #% longer perfect timing window	1373370443
+skills used while readied have #% increased area of effect	530097047
+skills which create bells have # to limit	277471322
+skills which empower an attack have #% chance to not count that attack	2538411280
+skills which require glory generate # glory every 2 seconds	2480962043
+skills which throw traps have +# cooldown use	4001105802
+slam skills you use yourself have #% increased aftershock area of effect	4236459278
+small passive skills in radius also grant # to maximum life	1316656343
+small passive skills in radius also grant # to maximum mana	1294464552
+small passive skills in radius also grant #% chance to inflict bleeding	944643028
+small passive skills in radius also grant #% chance to poison on hit	2840989393
+small passive skills in radius also grant #% increased accuracy rating	533892981
+small passive skills in radius also grant #% increased armour	3858398337
+small passive skills in radius also grant #% increased attack damage	1426522529
+small passive skills in radius also grant #% increased chance to shock	1039268420
+small passive skills in radius also grant #% increased chaos damage	1309799717
+small passive skills in radius also grant #% increased cold damage	2442527254
+small passive skills in radius also grant #% increased curse duration	1087108135
+small passive skills in radius also grant #% increased damage with bows	945774314
+small passive skills in radius also grant #% increased damage with daggers	1441232665
+small passive skills in radius also grant #% increased damage with maces	1852184471
+small passive skills in radius also grant #% increased damage with spears	2809428780
+small passive skills in radius also grant #% increased damage with swords	1417549986
+small passive skills in radius also grant #% increased elemental damage	3222402650
+small passive skills in radius also grant #% increased evasion rating	1994296038
+small passive skills in radius also grant #% increased fire damage	139889694
+small passive skills in radius also grant #% increased freeze threshold	830345042
+small passive skills in radius also grant #% increased hazard damage	255840549
+small passive skills in radius also grant #% increased impale magnitude	4122481434
+small passive skills in radius also grant #% increased lightning damage	2768899959
+small passive skills in radius also grant #% increased maximum life	1809641701
+small passive skills in radius also grant #% increased maximum mana	1247628870
+small passive skills in radius also grant #% increased melee damage	1337740333
+small passive skills in radius also grant #% increased parry damage	1007380041
+small passive skills in radius also grant #% increased projectile damage	455816363
+small passive skills in radius also grant #% increased shade duration	4042144317
+small passive skills in radius also grant #% increased shock duration	3513818125
+small passive skills in radius also grant #% increased spell damage	1137305356
+small passive skills in radius also grant #% increased stun threshold	484792219
+small passive skills in radius also grant #% increased thorns damage	1320662475
+small passive skills in radius also grant #% increased totem damage	2108821127
+small passive skills in radius also grant #% increased totem life	442393998
+small passive skills in radius also grant #% increased trap damage	836472423
+small passive skills in radius also grant #% increased warcry speed	1602294220
+small passive skills in radius also grant #% increased weapon swap speed	1129429646
+small passive skills in radius also grant #% reduced shock duration on you	1627878766
+small passive skills in radius also grant #% to chaos resistance	2264240911
+small passive skills in radius also grant #% to cold resistance	2884937919
+small passive skills in radius also grant #% to fire resistance	2948688907
+small passive skills in radius also grant #% to lightning resistance	3994876825
+small passive skills in radius also grant break #% increased armour	4089835882
+small passive skills in radius also grant minions deal #% increased damage	2954360902
+spell hits gain #% of damage as extra chaos damage per curse on target	2653175601
+spell hits gain #% of damage as extra physical damage per curse on target	1548338404
+spell skills have #% increased area of effect	1967040409
+spells gain #% of damage as extra chaos damage	555706343
+spells have #% increased cooldown recovery rate	1493485657
+spells have a #% chance to inflict withered for 4 seconds on hit	2348696937
+spells which cost life gain #% of damage as extra physical damage	1088082880
+storm skills have +# to limit	4290456298
+sword skills convert #% of physical damage to chaos damage	1161309333
+sword skills used from ready stance have #% chance to be echoed	1669696904
+take # chaos damage per second per endurance charge	3164544692
+take # chaos damage per second per entropic wasting while not on low life	2684397842
+take # fire damage when you ignite an enemy	2518598473
+take #% of mana costs you pay for skills as physical damage	3181887481
+temporary minion skills have # to limit of minions summoned	1058934731
+this weapon's critical hit chance is #%	3384885789
+totems gain fire thorns damage equal to #% of their maximum life	672677301
+traps have #% surpassing chance to rearm	138409382
+triggered spells deal #% increased spell damage	3067892458
+undead minions have #% reduced reservation	1176947534
+warcries explode corpses dealing #% of their life as physical damage	11014011
+warcry skills have #% increased area of effect	2567751411
+when you consume a charge trigger chaotic surge to gain # chaos surge	447757144
+wombgifts have #% chance to drop one level higher in map	2889272422
+you and allies in your presence have #% increased attack speed	3408222535
+you and allies in your presence have #% increased cast speed	281990982
+you and allies in your presence have #% increased cooldown recovery rate	36954843
+you and allies in your presence have #% to chaos resistance	1404134612
+you count as on full mana while at #% of maximum mana or above	423304126
+you count as on low life while at #% of maximum mana or below	3154256486
+you count as on low mana while at #% of maximum life or below	1143240184
+you lose #% of maximum energy shield per second	2350411833
+you take #% of damage from blocked hits	2905515354
+you take #% of damage from blocked hits while blocking	3694078435
+your base energy shield recharge delay is # second	3091132047
+your maximum energy shield is equal to #% of your strength	758226825
+your maximum resistances are #%	798767971
+your minions gain unholy might for # second when they revive	2689440364

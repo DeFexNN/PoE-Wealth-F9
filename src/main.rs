@@ -144,6 +144,19 @@ fn build_windows_wgpu_options() -> eframe::egui_wgpu::WgpuConfiguration {
 
 fn run() -> Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    #[cfg(windows)]
+    if let [cmd, src, dest, league] = args.as_slice() {
+        if cmd == "--replay-four-tabs" {
+            if let Err(e) = poe_backend::poe2_screenshot::four_tabs::replay(
+                std::path::Path::new(src), std::path::Path::new(dest), league,
+            ) {
+                attach_parent_console_if_available();
+                eprintln!("{e:#}");
+                std::process::exit(1);
+            }
+            return Ok(());
+        }
+    }
 
     if args.iter().any(|a| a == "-V" || a == "--version") {
         #[cfg(target_os = "windows")]
@@ -174,7 +187,7 @@ fn run() -> Result<()> {
     let win_geom = config::load_window_ini();
 
     let mut viewport = egui::ViewportBuilder::default()
-        .with_title(app_info::APP_NAME)
+        .with_title("PoE Wealth • Stash F9")
         .with_app_id(app_info::APP_ID)
         .with_decorations(false)
         .with_resizable(true)

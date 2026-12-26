@@ -3,6 +3,8 @@ use chrono::{DateTime, Utc};
 use rusqlite::params;
 
 use super::WealthDb;
+#[cfg(test)]
+mod f9_tests;
 use poe_core::models::storage::{
     canonicalize_poe2_tab_kind, Poe2Snapshot, Poe2SnapshotItemEntry, Poe2SnapshotItemFlow,
     Poe2VirtualItem, Poe2VirtualTab,
@@ -157,9 +159,64 @@ impl WealthDb {
         merge: bool,
         items: &[Poe2VirtualItem],
     ) -> Result<()> {
-        let clean_sub = sub_tab.trim();
         let mut conn = self.conn.lock();
         let tx = conn.transaction()?;
+        Self::write_poe2_scan(&tx,tab_id,league,sub_tab,merge,items)?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    /// One transaction covers tab creation, item changes, and the replay checkpoint.
+    /// The names, not selection, order or inclusion flags, bind these four grids.
+    pub fn apply_f9_batch(
+        &self, league: &str, stamp: &str, names: &[&str;4],
+        grids: &[(Vec<Poe2VirtualItem>, bool); 4],
+    ) -> Result<bool> {
+        let mut conn = self.conn.lock();
+        let tx = conn.transaction()?;
+        tx.execute_batch("CREATE TABLE IF NOT EXISTS poe2_f9_latest (
+            league TEXT PRIMARY KEY, stamp TEXT NOT NULL
+        )")?;
+        let previous:String=tx.query_row(
+            "SELECT COALESCE((SELECT stamp FROM poe2_f9_latest WHERE league=?1),'')",
+            [league],|row|row.get(0))?;
+        let newer=stamp>previous.as_str();
+        for (idx,(name,(items,merge))) in names.iter().zip(grids).enumerate(){
+            let (count,id,kind):(i64,Option<String>,Option<String>)=tx.query_row(
+                "SELECT COUNT(*), MIN(id), MIN(tab_kind) FROM poe2_stash_tabs
+                 WHERE league=?1 AND name=?2 COLLATE NOCASE",
+                params![league,name],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?)))?;
+            anyhow::ensure!(count<=1,"Кілька вкладок з назвою {name}");
+            let missing=id.is_none();
+            let id=if let Some(id)=id {
+                anyhow::ensure!(kind.as_deref()==Some("Normal 12x12"),"Вкладка {name} має інший формат");
+                id
+            } else {
+                let id=format!("f9_{}_{}",Utc::now().timestamp_micros(),idx);
+                tx.execute(
+                    "INSERT INTO poe2_stash_tabs (id,league,name,tab_kind,sort_order,included,last_scanned_at)
+                     SELECT ?1,?2,?3,'Normal 12x12',COALESCE(MAX(sort_order)+1,0),1,NULL
+                     FROM poe2_stash_tabs WHERE league=?2",
+                    params![id,league,name])?;
+                id
+            };
+            if newer || (missing && stamp==previous) {
+                Self::write_poe2_scan(&tx,&id,league,"",*merge || items.is_empty(),items)?;
+            }
+        }
+        if newer {
+            tx.execute("INSERT INTO poe2_f9_latest(league,stamp) VALUES(?1,?2)
+                        ON CONFLICT(league) DO UPDATE SET stamp=excluded.stamp",params![league,stamp])?;
+        }
+        tx.commit()?;
+        Ok(newer)
+    }
+
+    fn write_poe2_scan(
+        tx:&rusqlite::Transaction<'_>, tab_id:&str, league:&str,
+        sub_tab:&str, merge:bool, items:&[Poe2VirtualItem],
+    )->Result<()> {
+        let clean_sub = sub_tab.trim();
 
         // Aggregate duplicate item names cleanly inside the same scan payload
         let mut merged: Vec<(String, String, u32, String, f32)> = Vec::new();
@@ -257,7 +314,6 @@ impl WealthDb {
             "UPDATE poe2_stash_tabs SET last_scanned_at = ?1 WHERE id = ?2",
             params![now, tab_id],
         )?;
-        tx.commit()?;
         Ok(())
     }
 
@@ -349,6 +405,14 @@ impl WealthDb {
             ],
         )?;
         Ok(conn.last_insert_rowid())
+    }
+
+    pub fn update_f9_snapshot(&self,league:&str,id:i64,total:f64,items:&[Poe2SnapshotItemEntry])->Result<()>{
+        let conn=self.conn.lock();
+        let data=serde_json::to_string(items)?;
+        conn.execute("UPDATE poe2_snapshots SET delta_exalted=CASE WHEN EXISTS(SELECT 1 FROM poe2_snapshots WHERE league=?1 AND id<?2) THEN delta_exalted + ?3 - total_exalted ELSE 0 END, total_exalted=?3, items_json=?4, item_count=?5
+            WHERE league=?1 AND id=?2 AND trigger_kind='screenshot' AND id=(SELECT MAX(id) FROM poe2_snapshots WHERE league=?1)",params![league,id,total,data,items.len() as i64])?;
+        Ok(())
     }
 
     pub fn load_poe2_snapshots(&self, league: &str) -> Result<Vec<Poe2Snapshot>> {

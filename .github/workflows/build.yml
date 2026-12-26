@@ -1,0 +1,280 @@
+name: Build Release Binaries
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-msvc:
+    name: Windows x86_64 (MSVC + WebView2)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout SHA-256 repository
+        shell: bash
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_REF: ${{ github.ref }}
+          GH_SHA: ${{ github.sha }}
+        run: |
+          git clone --no-checkout "https://github.com/${GH_REPO}.git" .
+          git fetch origin "${GH_REF}"
+          git checkout "${GH_SHA}"
+
+      - name: Setup Rust stable (MSVC)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Cache Cargo registry & target
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: ${{ runner.os }}-msvc-${{ hashFiles('**/Cargo.lock', '.cargo/config.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-msvc-
+
+      - name: Run unit tests
+        run: cargo test --locked
+
+      - name: Run Clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Build Windows MSVC release binary
+        run: cargo build --release --locked --target x86_64-pc-windows-msvc --bin poe-wealth
+
+      - name: Verify zero external CRT / WebView2 / SQLite DLL dependencies
+        shell: pwsh
+        run: |
+          $bytes = [System.IO.File]::ReadAllBytes("target/x86_64-pc-windows-msvc/release/poe-wealth.exe")
+          $ascii = [System.Text.Encoding]::ASCII.GetString($bytes)
+          if ($ascii -match "VCRUNTIME140(_1)?\.dll|MSVCP140(_\d+)?\.dll|WebView2Loader\.dll|sqlite3\.dll") {
+            Write-Error "Binary dynamically references external CRT, WebView2Loader, or sqlite3 DLLs!"
+            exit 1
+          }
+          Write-Host "Verified: static CRT, WebView2LoaderStatic, and bundled SQLite linked cleanly."
+
+      - name: Package Windows release artifact
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/poe-wealth-windows-x86_64 | Out-Null
+          Copy-Item target/x86_64-pc-windows-msvc/release/poe-wealth.exe dist/poe-wealth-windows-x86_64/
+          Copy-Item LICENSE dist/poe-wealth-windows-x86_64/
+          Copy-Item README.md dist/poe-wealth-windows-x86_64/
+          Compress-Archive -Path dist/poe-wealth-windows-x86_64/* -DestinationPath dist/poe-wealth-windows-x86_64.zip -Force
+          Get-FileHash dist/poe-wealth-windows-x86_64/poe-wealth.exe -Algorithm SHA256
+
+      - name: Upload Windows MSVC artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: poe-wealth-windows-x86_64-msvc
+          path: dist/poe-wealth-windows-x86_64.zip
+          if-no-files-found: error
+
+  linux-x86_64:
+    name: Linux x86_64 (Wayland/X11)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout SHA-256 repository
+        shell: bash
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_REF: ${{ github.ref }}
+          GH_SHA: ${{ github.sha }}
+        run: |
+          git clone --no-checkout "https://github.com/${GH_REPO}.git" .
+          git fetch origin "${GH_REF}"
+          git checkout "${GH_SHA}"
+
+      - name: Install system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libxkbcommon-dev \
+            libwayland-dev \
+            libwebkitgtk-6.0-4 \
+            libwebkit2gtk-4.1-0 \
+            fonts-noto-core \
+            fonts-liberation \
+            fonts-dejavu-core \
+            pkg-config
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Cache Cargo registry & target
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: ${{ runner.os }}-linux-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-linux-
+
+      - name: Run unit tests
+        run: cargo test --locked
+
+      - name: Run Clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Build Linux release binary
+        run: cargo build --release --locked --bin poe-wealth
+
+      - name: Verify single ELF binary has zero GTK/WebKit/SQLite dynamic dependencies
+        run: |
+          NEEDED=$(readelf -d target/release/poe-wealth | grep NEEDED || true)
+          echo "$NEEDED"
+          if echo "$NEEDED" | grep -E "libwebkit|libgtk|libsqlite3"; then
+            echo "ERROR: poe-wealth ELF unexpectedly links GTK, WebKitGTK, or system libsqlite3!" >&2
+            exit 1
+          fi
+
+      - name: Package Linux release artifact
+        run: |
+          mkdir -p dist/poe-wealth-linux-x86_64
+          cp target/release/poe-wealth LICENSE README.md assets/local.poe.wealth.svg assets/local.poe.wealth.desktop dist/poe-wealth-linux-x86_64/
+          tar -C dist -czf dist/poe-wealth-linux-x86_64.tar.gz poe-wealth-linux-x86_64
+          sha256sum dist/poe-wealth-linux-x86_64/poe-wealth
+
+      - name: Upload Linux artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: poe-wealth-linux-x86_64
+          path: dist/poe-wealth-linux-x86_64.tar.gz
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: [windows-msvc, linux-x86_64]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        shell: bash
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_REF: ${{ github.ref }}
+          GH_SHA: ${{ github.sha }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git clone --no-checkout "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" .
+          git fetch origin "${GH_REF}" refs/heads/main:refs/remotes/origin/main
+          git checkout "${GH_SHA}"
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA-256 checksums, release manifest, and release notes
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_REPO: ${{ github.repository }}
+          GH_SHA: ${{ github.sha }}
+          GH_RUN_ID: ${{ github.run_id }}
+        run: |
+          python3 scripts/ci_release_manifest.py \
+            --tag "${TAG}" \
+            --repo "${GH_REPO}" \
+            --commit "${GH_SHA}" \
+            --run-id "${GH_RUN_ID}" \
+            --assets-dir release-assets \
+            --app-info crates/poe-core/src/app_info.rs \
+            --notes-out release-notes.md
+
+      - name: Create or update GitHub Release atomically
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" --repo "$GH_REPO" --clobber \
+              release-assets/poe-wealth-windows-x86_64.zip \
+              release-assets/poe-wealth-linux-x86_64.tar.gz \
+              release-assets/SHA256SUMS.txt \
+              release-assets/release-manifest.json
+            gh release edit "$TAG" --repo "$GH_REPO" --title "PoE Wealth ${TAG}" --notes-file release-notes.md --draft=false --latest
+          else
+            gh release create "$TAG" --repo "$GH_REPO" \
+              --draft \
+              --title "PoE Wealth ${TAG}" \
+              --notes-file release-notes.md \
+              release-assets/poe-wealth-windows-x86_64.zip \
+              release-assets/poe-wealth-linux-x86_64.tar.gz \
+              release-assets/SHA256SUMS.txt \
+              release-assets/release-manifest.json
+            gh release edit "$TAG" --repo "$GH_REPO" --draft=false --latest
+          fi
+
+      - name: Submit binaries to VirusTotal and refresh release manifest (when VT_API_KEY is configured)
+        shell: bash
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          GH_SHA: ${{ github.sha }}
+          GH_RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [ -z "${VT_API_KEY:-}" ]; then
+            echo "VT_API_KEY repository secret not configured yet — skipping live VirusTotal API upload (deterministic SHA-256 lookup links already published)."
+            exit 0
+          fi
+          python3 scripts/ci_release_manifest.py \
+            --tag "${TAG}" \
+            --repo "${GH_REPO}" \
+            --commit "${GH_SHA}" \
+            --run-id "${GH_RUN_ID}" \
+            --assets-dir release-assets \
+            --app-info crates/poe-core/src/app_info.rs \
+            --notes-out release-notes.md \
+            --scan-virustotal
+          gh release upload "$TAG" --repo "$GH_REPO" --clobber release-assets/release-manifest.json
+          gh release edit "$TAG" --repo "$GH_REPO" --notes-file release-notes.md
+
+      - name: Auto-sync README.md checksums and VirusTotal links on main
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          cp scripts/ci_release_manifest.py /tmp/ci_release_manifest.py
+          cp release-assets/release-manifest.json /tmp/release-manifest.json
+          git fetch origin refs/heads/main:refs/remotes/origin/main
+          git checkout -B main origin/main
+          python3 /tmp/ci_release_manifest.py \
+            --update-readme-from-manifest /tmp/release-manifest.json \
+            --readme README.md
+          if ! git diff --quiet README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "docs: sync ${TAG} SHA-256 checksums and VirusTotal report [skip ci]"
+            git pull --rebase origin main || true
+            git push origin HEAD:refs/heads/main || echo "::warning::Unable to push README update to main"
+          fi
